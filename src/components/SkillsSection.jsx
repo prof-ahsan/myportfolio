@@ -6,7 +6,6 @@ import {
   SiHtml5,
   SiCss,
   SiJavascript,
-  SiBootstrap,
   SiReact,
   SiTailwindcss,
   SiWordpress,

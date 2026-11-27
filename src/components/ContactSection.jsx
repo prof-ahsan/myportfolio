@@ -19,7 +19,7 @@ const handleSmoothSubmit = async (e) => {
   setIsSending(true);
   try {
     await handleSubmit(e);
-  } catch (err) {
+  } catch {
     setIsSending(false);
   }
 };
@@ -28,10 +28,11 @@ const handleSmoothSubmit = async (e) => {
 useEffect(() => {
   if (state.succeeded) {
     setIsSending(true); // Keep the plane flying while we wait
-    setTimeout(() => {
+    const timer = setTimeout(() => {
       setShowSuccess(true);
       setIsSending(false);
     }, 1500); // Show thank you message after 1.5 seconds
+    return () => clearTimeout(timer);
   } else if (state.errors && state.errors.length > 0) {
     setIsSending(false);
   }
@@ -143,8 +144,9 @@ useEffect(() => {
               <form onSubmit={handleSmoothSubmit} className="space-y-6">
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-[var(--color-brand-text)] ml-1">Full Name</label>
+                    <label htmlFor="contact-fullName" className="text-sm font-medium text-[var(--color-brand-text)] ml-1">Full Name</label>
                     <input 
+                      id="contact-fullName"
                       type="text" 
                       required
                       placeholder="John Doe"
@@ -153,8 +155,9 @@ useEffect(() => {
                     />
                   </div>
                   <div className="space-y-2">
-                    <label className="text-sm font-medium text-[var(--color-brand-text)] ml-1">Email Address</label>
+                    <label htmlFor="contact-email" className="text-sm font-medium text-[var(--color-brand-text)] ml-1">Email Address</label>
                     <input 
+                      id="contact-email"
                       type="email" 
                       name='email'
                       required
@@ -166,8 +169,9 @@ useEffect(() => {
                 <ValidationError prefix="Email" field="email" errors={state.errors} />
                 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-[var(--color-brand-text)] ml-1">Subject</label>
+                  <label htmlFor="contact-subject" className="text-sm font-medium text-[var(--color-brand-text)] ml-1">Subject</label>
                   <input 
+                    id="contact-subject"
                     type="text" 
                     name='user_subject'
                     required
@@ -178,8 +182,9 @@ useEffect(() => {
                 
                 
                 <div className="space-y-2">
-                  <label className="text-sm font-medium text-[var(--color-brand-text)] ml-1">Message</label>
+                  <label htmlFor="contact-message" className="text-sm font-medium text-[var(--color-brand-text)] ml-1">Message</label>
                   <textarea 
+                    id="contact-message"
                     rows={5}
                     required
                     name='message'

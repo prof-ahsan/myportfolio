@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { PanelsTopLeft, CodeXml, ShoppingCart, Gauge } from 'lucide-react';
+import { PanelsTopLeft, CodeXml, ShoppingCart } from 'lucide-react';
 import { SectionHeading } from './SectionHeading';
 
 const services = [

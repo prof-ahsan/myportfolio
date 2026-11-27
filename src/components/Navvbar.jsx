@@ -1,9 +1,8 @@
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
-import { Menu } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { motion } from "framer-motion";
 import { Button } from "./Button";
-import logo from "../../public/logo.png";
 
 export function Navvbar() {
   const [open, setOpen] = useState(false);
@@ -20,12 +19,8 @@ export function Navvbar() {
       <div className="container mx-auto px-6 md:px-12 flex items-center justify-between h-16">
         
         {/* Logo */}
-        <NavLink to="/" className="text-xl font-bold text-white">
-          <img src={logo} alt="Logo" className="h-10 w-auto" />
-          {/* <span className="bg-gradient-to-r from-purple-500 to-indigo-500 px-2 py-1 rounded">
-            A
-          </span>{" "}
-          Portfolio */}
+        <NavLink to="/" onClick={() => setOpen(false)} className="text-xl font-bold text-white">
+          <img src="/logo.png" alt="Ahsan Ishtiaq Logo" className="h-10 w-auto" />
         </NavLink>
 
        
@@ -73,7 +68,10 @@ export function Navvbar() {
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-white"
+          type="button"
+          className="md:hidden text-white p-1 cursor-pointer"
+          aria-label={open ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={open}
           onClick={() => setOpen(!open)}
         >
           {open ? <X size={28} /> : <Menu size={28} />}
@@ -82,11 +80,12 @@ export function Navvbar() {
 
       {/* Mobile Menu */}
       {open && (
-        <div className="md:hidden bg-[var(--color-brand-card)] flex flex-col items-center gap-4 py-6">
+        <div className="md:hidden bg-[var(--color-brand-card)] border-t border-gray-800 flex flex-col items-center gap-4 py-6">
           {navLinks.map((link) => (
             <NavLink
               key={link.name}
               to={link.to}
+              end={link.to === "/"}
               onClick={() => setOpen(false)}
               className={({ isActive }) =>
                 `text-lg ${
@@ -101,7 +100,9 @@ export function Navvbar() {
           ))}
 
           <NavLink to="/contact" onClick={() => setOpen(false)}>
-            <Button>Contact</Button>
+            <Button className="bg-gradient-to-r from-purple-500 to-indigo-500">
+              Let's Talk
+            </Button>
           </NavLink>
         </div>
       )}

@@ -59,7 +59,7 @@ const badges = [
     title: 'React.js',
     sub: 'Frontend',
     border: 'border-cyan-400/30',
-    show: 'flex sm:flex',
+    show: 'flex',
     pos: 'top-[42%] -right-6 sm:-right-12 lg:-right-14',
     y: [0, -15, 0],
     duration: 4.5,
@@ -83,7 +83,7 @@ const badges = [
     title: 'ACF',
     sub: 'Dynamic Content',
     border: 'border-cyan-400/30',
-    show: 'flex sm:flex',
+    show: 'flex',
     pos: 'top-0 right-0',
     y: [0, -10, 0],
     duration: 4,
@@ -222,6 +222,8 @@ export function HeroSection() {
               <img
                 src={Me}
                 loading="eager"
+                fetchPriority="high"
+                decoding="async"
                 alt="Ahsan Ishtiaq"
                 className="w-[60%] aspect-square rounded-full object-contain border-4 border-white/20 shadow-2xl hover:scale-105 transition duration-300"
               />

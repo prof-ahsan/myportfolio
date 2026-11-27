@@ -27,10 +27,15 @@ export function AboutSection() {
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, margin: "-50px" }}
             transition={{ duration: 0.7 }}
-            className="flex-1"
+            className="flex-1 w-full"
           >
-            <img src={about} loading='lazy' alt="coding pIcture" className=" lg:w-full lg:h-screen rounded-2xl shadow-lg" />
-          
+            <img
+              src={about}
+              loading="lazy"
+              decoding="async"
+              alt="Developer workspace coding setup"
+              className="w-full max-h-[540px] object-cover rounded-2xl shadow-lg"
+            />
           </motion.div>
           
           {/* Right: Features */}
@@ -41,19 +46,20 @@ export function AboutSection() {
             transition={{ duration: 0.7 }}
             className="flex-1 w-full"
           >
-            <div>
+            <div className="mb-8">
               <h3 className="text-3xl font-bold text-[var(--color-brand-heading)] mb-6 leading-snug">
-              I'm a Wordpress & Frontend Developer
-            </h3>
-            <div className="space-y-6 text-[var(--color-brand-text)] text-lg leading-relaxed">
-              <p>
-I'm a WordPress & Frontend Developer focused on building responsive, user-friendly websites. I work with WordPress, Elementor Pro, WooCommerce, ACF, React.js, and Tailwind CSS.<br />
-I also have a frontend development background and enjoy combining modern frontend techniques with WordPress to create effective web solutions for businesses and clients.
-
-             </p>
-             <p className='mb-3'>Currently, I'm gaining hands-on experience as a WordPress Developer Intern, working on responsive website development and customization while strengthening my professional skills.</p>
-              
-            </div>
+                I&apos;m a WordPress &amp; Frontend Developer
+              </h3>
+              <div className="space-y-4 text-[var(--color-brand-text)] text-lg leading-relaxed">
+                <p>
+                  I&apos;m a WordPress &amp; Frontend Developer focused on building responsive, user-friendly websites. I work with WordPress, Elementor Pro, WooCommerce, ACF, React.js, and Tailwind CSS.
+                  <br />
+                  I also have a frontend development background and enjoy combining modern frontend techniques with WordPress to create effective web solutions for businesses and clients.
+                </p>
+                <p>
+                  Currently, I&apos;m gaining hands-on experience as a WordPress Developer Intern, working on responsive website development and customization while strengthening my professional skills.
+                </p>
+              </div>
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
               {features.map((feature, i) => (

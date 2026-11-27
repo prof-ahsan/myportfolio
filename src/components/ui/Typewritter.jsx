@@ -33,11 +33,12 @@ export function TypewriterEffect({ words, speed = 150 }) {
   }, [charIndex, isDeleting, wordIndex, words, speed]);
 
   return (
-    <h3 className="text-lg sm:text-2xl font-semibold mt-1 ml-1 text-[var(--color-brand-primary)] animate-pulse">
-      {displayedText}
-      <p className=" dark:text-[var(--color-brand-primary)] inline-block w-[3px] h-4 sm:h-5 bg-[var(--color-brand-primary)] ml-1 animate-pulse">
-        {/* | */}
-        </p>
-    </h3>
+    <span className="inline-flex items-center text-lg sm:text-2xl font-semibold mt-1 ml-1 text-[var(--color-brand-primary)]">
+      <span>{displayedText}</span>
+      <span
+        aria-hidden="true"
+        className="inline-block w-[3px] h-5 sm:h-6 bg-[var(--color-brand-primary)] ml-1 animate-pulse"
+      />
+    </span>
   );
 }

@@ -4,9 +4,9 @@ import { HeroSection } from '../components/HeroSection';
 import { ServicesSection } from '../components/ServicesSection';
 import { AboutSection } from '../components/AboutSection';
 import { SkillsSection } from '../components/SkillsSection';
-import { PortfolioSection } from '../components/PortfolioSection';
+// import { PortfolioSection } from '../components/PortfolioSection';
+import { AppStoreProjects } from '../components/AppStoreProjects';
 import { ContactSection } from '../components/ContactSection';
-import { Navvbar } from '../components/Navvbar';
 import Ready from '../components/Ready';
 
 function Home() {
@@ -24,13 +24,15 @@ function Home() {
       infinite: false,
     });
 
+    let rafId;
     function raf(time) {
       lenis.raf(time);
-      requestAnimationFrame(raf);
+      rafId = requestAnimationFrame(raf);
     }
-    requestAnimationFrame(raf);
+    rafId = requestAnimationFrame(raf);
 
     return () => {
+      cancelAnimationFrame(rafId);
       lenis.destroy();
     };
   }, []);
@@ -45,7 +47,8 @@ function Home() {
         
         <AboutSection />
         <SkillsSection />
-        <PortfolioSection />
+        {/* <PortfolioSection /> */}
+        <AppStoreProjects />
         <Ready/>
         <ContactSection />
       </main>
