@@ -2,11 +2,18 @@
 
 :root {
   /* --color-brand-bg: #0B0B0F; */
+
   --color-brand-bg: #0A0A0F;
   --color-brand-card: #16161D;
   --color-brand-primary: #7C5DFA;
   --color-brand-text: #94A3B8;
   --color-brand-heading: #FFFFFF;
+
+  /* --color-brand-bg: #050B18;
+  --color-brand-card: #101B2E;
+  --color-brand-primary: #168BFF;
+  --color-brand-text: #A8B6C9;
+  --color-brand-heading: #F5F7FA; */
 }
 
 body {

@@ -52,12 +52,13 @@ export function AboutSection() {
               </h3>
               <div className="space-y-4 text-[var(--color-brand-text)] text-lg leading-relaxed">
                 <p>
-                  I&apos;m a WordPress &amp; Frontend Developer focused on building responsive, user-friendly websites. I work with WordPress, Elementor Pro, WooCommerce, ACF, React.js, and Tailwind CSS.
-                  <br />
-                  I also have a frontend development background and enjoy combining modern frontend techniques with WordPress to create effective web solutions for businesses and clients.
+                 I build responsive business and WooCommerce websites with WordPress, Elementor Pro and ACF. I also work with React.js and Tailwind CSS, and I enjoy combining modern frontend techniques with WordPress to create fast, clean websites for businesses and clients.              
                 </p>
                 <p>
-                  Currently, I&apos;m gaining hands-on experience as a WordPress Developer Intern, working on responsive website development and customization while strengthening my professional skills.
+                  I recently completed a WordPress Developer internship at AbramSoft, where I worked on live client websites, including WooCommerce stores and business websites. Earlier, I interned as a Frontend Developer, building responsive pages with HTML, CSS, JavaScript, Bootstrap and React.js & TailwindCss.
+                </p>
+                <p>
+                  Open to junior WordPress and Frontend roles in Lahore (on-site or hybrid).
                 </p>
               </div>
             </div>

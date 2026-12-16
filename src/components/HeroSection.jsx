@@ -19,7 +19,7 @@ const socials = [
   { href: 'https://github.com/prof-ahsan', label: 'GitHub', Icon: Github },
   { href: 'https://www.linkedin.com/in/ahsanishtiaq/', label: 'LinkedIn', Icon: Linkedin },
   {
-    href: 'https://drive.google.com/file/d/1Tly1-5kSguHOl7kNvNY0fUVfdLjRPDj1/view?usp=drive_link',
+    href: 'https://drive.google.com/file/d/1VWfc6TtDm6vEySH-Pa6BtMBDRM3skzEK/view',
     label: 'Download CV',
     Icon: FileDown,
   },
